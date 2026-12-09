@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}投放概览 · SunHP 精准广告平台{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>广告投放概览</h1><p>{{ member.name }} · 广告主 ID {{ member.id }}。素材审核通过后自动进入精准匹配。</p></div><a class="btn" href="{{ url_for('campaign_new') }}">新建广告</a></div>
+{% if campaigns %}
+<div class="table-wrap card"><table><thead><tr><th>广告</th><th>状态</th><th>预算进度</th><th>曝光</th><th>点击</th><th>CTR</th><th>消耗</th><th></th></tr></thead><tbody>
+{% for campaign in campaigns %}{% set stat = stats[campaign.id] %}
+<tr><td><a href="{{ url_for('campaign_detail', campaign_id=campaign.id) }}"><strong>{{ campaign.name }}</strong></a><div class="muted small">{{ campaign.creative.title if campaign.creative else '-' }} · {{ campaign.pricing_model }} {{ campaign.bid }}</div></td><td><span class="pill {{ 'ok' if campaign.status == 'ACTIVE' else ('warn' if campaign.status == 'PENDING' else ('bad' if campaign.status == 'REJECTED' else '')) }}">{{ campaign.status }}</span></td><td style="min-width:160px"><div class="inline" style="justify-content:space-between"><span class="small">{{ campaign.budget_spent|money }}</span><span class="muted small">{{ campaign.budget_total|money }}</span></div><div class="progress"><span style="width:{{ ([campaign.budget_spent / campaign.budget_total * 100 if campaign.budget_total else 0, 100]|min) }}%"></span></div></td><td>{{ stat.impressions }}</td><td>{{ stat.clicks }}</td><td>{{ stat.ctr|percent }}</td><td>{{ stat.spend|money }}</td><td>{% if campaign.creative and campaign.creative.review_status == 'APPROVED' and campaign.status in ['ACTIVE','PAUSED'] %}<form method="post" action="{{ url_for('campaign_toggle', campaign_id=campaign.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn small {{ 'secondary' if campaign.status == 'ACTIVE' else '' }}" type="submit">{{ '暂停' if campaign.status == 'ACTIVE' else '恢复' }}</button></form>{% endif %}</td></tr>
+{% endfor %}
+</tbody></table></div>
+{% else %}<div class="card empty">还没有广告。点击右上角“新建广告”，提交第一个投放计划。</div>{% endif %}
+{% endblock %}

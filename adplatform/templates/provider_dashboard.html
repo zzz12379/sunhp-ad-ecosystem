@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}媒体收益 · SunHP 精准广告平台{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>媒体广告位与收益</h1><p>{{ member.name }} · {{ member.domain }}。曝光和点击由媒体服务独立上报，平台按计价模型结算。</p></div></div>
+<div class="grid grid-4">
+  <div class="card stat"><div class="label">累计预估收益</div><div class="value">{{ earnings.total|money }}</div></div>
+  <div class="card stat"><div class="label">有效曝光</div><div class="value">{{ earnings.impressions }}</div></div>
+  <div class="card stat"><div class="label">有效点击</div><div class="value">{{ earnings.clicks }}</div></div>
+  <div class="card stat"><div class="label">广告位</div><div class="value">{{ slots|length }}</div></div>
+</div>
+<div class="grid grid-2" style="margin-top:20px">
+  <section class="card"><h2>我的广告位</h2>{% for slot in slots %}<div style="padding:14px 0;border-bottom:1px solid #edf2ef"><div class="inline" style="justify-content:space-between"><strong>{{ slot.name }}</strong><span class="pill ok">{{ slot.size }}</span></div><div class="mono muted small">{{ slot.code }}</div></div>{% else %}<div class="empty">暂无广告位</div>{% endfor %}
+  <div class="divider"></div><h3>媒体接入</h3><p class="muted small">媒体后端使用 API Key 调用 <span class="mono">/api/v1/ad/request</span>，随后上报 <span class="mono">impression</span> 与 <span class="mono">click</span>。前端不暴露 Key。</p></section>
+  <section class="card"><h2>最近匹配</h2>{% if requests %}<div class="table-wrap"><table><thead><tr><th>广告</th><th>广告位</th><th>状态</th></tr></thead><tbody>{% for item in requests %}<tr><td>{{ item.creative.title }}<div class="muted small">{{ item.campaign.name }}</div></td><td class="mono small">{{ item.slot.code }}</td><td>{% if item.id in click_ids %}<span class="pill ok">已点击</span>{% elif item.id in impression_ids %}<span class="pill info">已曝光</span>{% else %}<span class="pill warn">待曝光</span>{% endif %}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty">暂无广告请求</div>{% endif %}</section>
+</div>
+{% endblock %}

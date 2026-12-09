@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}登录 · SunHP 精准广告平台{% endblock %}
+{% block main_class %}login-wrap{% endblock %}
+{% block content %}
+<section class="login-visual">
+  <div><div style="font-size:14px;letter-spacing:.16em;opacity:.72">MULTI-SITE AD ECOSYSTEM</div><h1>让每一次浏览，<br>找到真正相关的广告。</h1></div>
+  <div style="max-width:600px;color:#b7e9dc">电商行为实时上报 · 兴趣标签动态衰减 · 媒体广告位精准匹配 · 曝光点击独立结算</div>
+</section>
+<section class="login-form-wrap">
+  <div class="login-form">
+    <h2>广告平台登录</h2>
+    <p class="muted">管理员、广告投放商、广告位提供者统一入口。</p>
+    <form class="stack" method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>用户名<input name="username" autocomplete="username" required autofocus></label>
+      <label>密码<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn" type="submit">进入平台</button>
+    </form>
+    <div class="demo-accounts">
+      演示账号：<code>admin / Admin123!</code>　<code>advertiser / Advertiser123!</code>　<code>news_provider / Provider123!</code>
+    </div>
+  </div>
+</section>
+{% endblock %}

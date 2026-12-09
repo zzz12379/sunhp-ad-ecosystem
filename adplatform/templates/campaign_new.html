@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}新建广告 · SunHP 精准广告平台{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>新建精准广告</h1><p>素材、预算、出价和兴趣标签将一并提交平台审核。</p></div><a class="btn secondary" href="{{ url_for('advertiser_dashboard') }}">返回概览</a></div>
+<form class="grid grid-2" method="post" enctype="multipart/form-data">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="prefill_image_url" value="{{ prefill.image_url }}">
+  <section class="card">
+    <h2>投放设置</h2>
+    <div class="stack">
+      <label>计划名称<input name="name" placeholder="例如：降噪耳机新品周" value="{{ prefill.name }}" required></label>
+      <div class="form-grid"><label>总预算（元）<input name="budget" type="number" min="1" step="0.01" value="{{ request.form.get('budget', '1000') }}" required></label><label>计价方式<select name="pricing_model"><option value="CPM" {{ 'selected' if request.form.get('pricing_model') != 'CPC' else '' }}>CPM（千次曝光）</option><option value="CPC" {{ 'selected' if request.form.get('pricing_model') == 'CPC' else '' }}>CPC（单次点击）</option></select></label></div>
+      <div class="form-grid"><label>出价（元）<input name="bid" type="number" min="0.01" step="0.01" value="{{ request.form.get('bid', '8') }}" required></label><label>素材主题色<select name="image_theme"><option value="teal">青绿</option><option value="orange">暖橙</option><option value="violet">紫罗兰</option><option value="blue">科技蓝</option><option value="rose">玫红</option></select></label></div>
+      <div class="form-grid"><label>开始时间<input name="start_at" type="datetime-local" value="{{ request.form.get('start_at', default_start) }}" required></label><label>结束时间<input name="end_at" type="datetime-local" value="{{ request.form.get('end_at', default_end) }}" required></label></div>
+      <label>落地页 URL<input name="landing_url" type="url" placeholder="https://shop.sunhp.cn/product/1" value="{{ prefill.landing_url }}" required></label>
+    </div>
+  </section>
+  <section class="card">
+    <h2>广告素材与定向</h2>
+    <div class="stack">
+      <label>素材标题<input name="title" maxlength="100" placeholder="静界 Pro 主动降噪耳机" value="{{ prefill.title }}" required></label>
+      <label>素材描述<textarea name="description" maxlength="300" placeholder="40dB 深度降噪，30 小时续航。为通勤与专注而生。" required>{{ prefill.description }}</textarea></label>
+      <label>兴趣标签（逗号分隔）<input name="target_tags" placeholder="数码, 耳机, 降噪, 蓝牙" value="{{ prefill.target_tags }}" required></label>
+      <label>广告图片（可选）<input id="creative-image" name="creative_image" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"><span class="muted small">支持 JPG、PNG、WEBP，最大 8 MB。上传后会替代下面预填的图片。</span></label>
+      <div style="border-radius:16px;overflow:hidden;background:#e9f3ef;min-height:200px;display:grid;place-items:center">
+        <img id="creative-preview"{% if prefill.image_url %} src="{{ prefill.image_url }}"{% endif %} alt="广告图片预览" style="width:100%;height:220px;object-fit:cover;display:{{ 'block' if prefill.image_url else 'none' }}">
+        <div id="creative-placeholder" style="padding:28px;color:#52625d;text-align:center;display:{{ 'none' if prefill.image_url else 'block' }}"><strong>广告素材预览</strong><br><span class="small">上传图片后在这里预览；不上传则使用主题色生成卡片。</span></div>
+      </div>
+      <p class="muted small">只有当用户画像命中至少一个标签时，广告才会参与匹配。标签来自电商站点上报的浏览、加购等行为。</p>
+      <button class="btn" type="submit">提交审核</button>
+    </div>
+  </section>
+</form>
+<script>
+  const input = document.getElementById('creative-image');
+  const preview = document.getElementById('creative-preview');
+  const placeholder = document.getElementById('creative-placeholder');
+  input?.addEventListener('change', () => {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    preview.src = URL.createObjectURL(file);
+    preview.style.display = 'block';
+    placeholder.style.display = 'none';
+  });
+</script>
+{% endblock %}

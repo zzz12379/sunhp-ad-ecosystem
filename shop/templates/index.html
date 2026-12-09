@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="wrap">
+<section class="hero"><div><span class="pill">SHOP · 电商站</span><h1>好东西，<em>值得被看见。</em></h1><p>浏览商品会形成匿名兴趣标签，并实时上报广告平台。随后打开新闻、图文流或视频站，你看到的广告会与刚才的兴趣相关。</p></div><aside class="hero-note"><strong>演示路径</strong><p>先浏览“降噪耳机”商品，再打开任一媒体站。无需登录，同一个浏览器会携带同域匿名标识。</p></aside></section>
+<div class="section-head"><h2>今日精选</h2><span class="mini">共 {{ products|length }} 件商品</span></div>
+<div class="grid">
+{% for product in products %}
+<a class="product" href="{{ url_for('product_detail', product_id=product.id) }}"><img src="{{ product_image_src(product) }}" alt="{{ product.name }}"><div class="product-body"><h3>{{ product.name }}</h3><div class="muted small">{{ product.category }}</div><div class="price">¥{{ '%.2f'|format(product.price) }}</div><div class="tags">{% for tag in product.tags_json|tag_list %}<span class="tag">{{ tag }}</span>{% endfor %}</div></div></a>
+{% else %}<div class="empty">暂无商品，请从商家后台添加。</div>{% endfor %}
+</div>
+</div>
+{% endblock %}

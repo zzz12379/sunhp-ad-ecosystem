@@ -1,0 +1,20 @@
+[Unit]
+Description=SunHP 新闻媒体站
+After=network.target mysql.service
+Wants=mysql.service
+
+[Service]
+Type=simple
+User=www
+Group=www
+WorkingDirectory=/www/wwwroot/sunhp-ad-ecosystem
+EnvironmentFile=/www/wwwroot/sunhp-ad-ecosystem/.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/www/wwwroot/sunhp-ad-ecosystem/.venv/bin/gunicorn --workers 1 --threads 4 --bind 127.0.0.1:5103 --timeout 30 --access-logfile - --error-logfile - media.news_app:app
+Restart=always
+RestartSec=3
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

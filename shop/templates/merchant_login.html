@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}商家登录 · SunHP 优选{% endblock %}
+{% block content %}
+<div class="login"><div class="panel">
+{% with messages = get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+<h1>商家后台</h1><p class="muted">管理商品，并通过广告平台创建和投放广告。</p>
+<form class="stack" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>用户名<input name="username" required autofocus></label><label>密码<input name="password" type="password" required></label><button class="btn dark" type="submit">登录</button></form>
+<p class="mini" style="margin-top:18px">演示账号：<span class="mono">merchant</span> / <span class="mono">Merchant123!</span></p>
+</div></div>
+{% endblock %}

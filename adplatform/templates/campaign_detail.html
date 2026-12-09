@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ campaign.name }} · 投放详情{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="pill {{ 'ok' if campaign.status == 'ACTIVE' else 'warn' }}">{{ campaign.status }}</span><h1 style="margin-top:8px">{{ campaign.name }}</h1><p>{{ campaign.creative.title if campaign.creative else '-' }} · 广告计划 #{{ campaign.id }}</p></div><a class="btn secondary" href="{{ url_for('advertiser_dashboard') }}">返回概览</a></div>
+<div class="grid grid-4">
+  <div class="card stat"><div class="label">曝光</div><div class="value">{{ stats.impressions }}</div></div>
+  <div class="card stat"><div class="label">点击</div><div class="value">{{ stats.clicks }}</div></div>
+  <div class="card stat"><div class="label">点击率</div><div class="value">{{ stats.ctr|percent }}</div></div>
+  <div class="card stat"><div class="label">累计消耗</div><div class="value">{{ stats.spend|money }}</div><div class="hint">预算 {{ campaign.budget_total|money }}</div></div>
+</div>
+<div class="grid grid-2" style="margin-top:20px">
+  <section class="card"><h2>最近广告请求</h2>{% if requests %}<div class="table-wrap"><table><thead><tr><th>媒体 / 广告位</th><th>匹配兴趣</th><th>时间</th></tr></thead><tbody>{% for item in requests %}<tr><td>{{ item.media_member.name }}<div class="muted small">{{ item.slot.code }}</div></td><td><span class="tag">{{ item.creative.title }}</span></td><td class="muted small">{{ item.created_at|dt }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty">尚无匹配请求。先在电商站浏览相关商品，再访问媒体站。</div>{% endif %}</section>
+  <section class="card"><h2>计划信息</h2><table><tr><td>计价</td><td><strong>{{ campaign.pricing_model }} · {{ campaign.bid }}</strong></td></tr><tr><td>预算</td><td>{{ campaign.budget_total|money }}</td></tr><tr><td>消耗</td><td>{{ campaign.budget_spent|money }}</td></tr><tr><td>投放时间</td><td>{{ campaign.start_at|dt }} 至 {{ campaign.end_at|dt }}</td></tr><tr><td>定向标签</td><td>{% for tag in tags %}<span class="tag">{{ tag }}</span>{% endfor %}</td></tr><tr><td>审核备注</td><td>{{ campaign.creative.review_note if campaign.creative else '-' }}</td></tr></table><div class="divider"></div>{% if campaign.creative.image_url %}<img src="{{ campaign.creative.image_url }}" alt="广告素材" style="width:100%;border-radius:14px;object-fit:cover">{% else %}<img src="{{ url_for('creative_image', creative_id=campaign.creative.id) }}" alt="广告素材" style="width:100%;border-radius:14px">{% endif %}</section>
+</div>
+{% endblock %}

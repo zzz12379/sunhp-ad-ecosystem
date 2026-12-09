@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}广告审核 · SunHP 精准广告平台{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>广告审核</h1><p>审核素材、落地页、预算与兴趣定向；通过后才会进入竞价匹配。</p></div></div>
+<section class="card">
+{% if campaigns %}
+<div class="table-wrap"><table><thead><tr><th>广告</th><th>广告主</th><th>预算 / 出价</th><th>定向标签</th><th>状态</th><th>审核</th></tr></thead><tbody>
+{% for campaign in campaigns %}
+<tr><td>{% if campaign.creative and campaign.creative.image_url %}<img src="{{ campaign.creative.image_url }}" alt="广告素材" style="width:180px;height:88px;object-fit:cover;border-radius:9px;margin-bottom:8px">{% endif %}<strong>{{ campaign.creative.title if campaign.creative else campaign.name }}</strong><div class="muted small">{{ campaign.creative.description if campaign.creative else "" }}</div><div class="muted small">{{ campaign.name }} · #{{ campaign.id }}</div><div class="small"><a href="{{ campaign.landing_url }}" target="_blank" rel="noopener">查看落地页 ↗</a></div></td><td>{{ campaign.member.name }}<div class="muted small">{{ campaign.creator.username }}</div></td><td>{{ campaign.budget_total|money }}<div class="muted small">{{ campaign.pricing_model }} · {{ campaign.bid }}</div></td><td style="max-width:260px">{% for tag in campaign_tags[campaign.id] %}<span class="tag">{{ tag }}</span>{% endfor %}</td><td><span class="pill {{ 'warn' if campaign.status == 'PENDING' else ('ok' if campaign.status == 'ACTIVE' else 'bad') }}">{{ campaign.status }}</span>{% if campaign.creative and campaign.creative.review_note %}<div class="muted small">{{ campaign.creative.review_note }}</div>{% endif %}</td><td style="min-width:220px"><form class="stack" method="post" action="{{ url_for('admin_review_campaign', campaign_id=campaign.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input name="note" placeholder="审核备注"><div class="inline"><button class="btn small" name="action" value="approve">通过</button><button class="btn small danger" name="action" value="reject">驳回</button></div></form></td></tr>
+{% endfor %}
+</tbody></table></div>
+{% else %}<div class="empty">暂无待审核广告</div>{% endif %}
+</section>
+{% endblock %}

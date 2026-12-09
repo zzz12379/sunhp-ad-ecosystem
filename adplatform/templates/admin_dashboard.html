@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}运营概览 · SunHP 精准广告平台{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>生态运营概览</h1><p>会员、审核、兴趣档案和媒体结算的实时汇总。</p></div><a class="btn" href="{{ url_for('admin_reviews') }}">处理待审核广告</a></div>
+<div class="grid grid-4">
+  <div class="card stat"><div class="label">平台会员</div><div class="value">{{ summary.members }}</div><div class="hint">电商 {{ summary.ecommerce }} · 媒体 {{ summary.media }}</div></div>
+  <div class="card stat"><div class="label">在投广告</div><div class="value">{{ summary.active_campaigns }}</div><div class="hint">待审核 {{ summary.pending_reviews }}</div></div>
+  <div class="card stat"><div class="label">兴趣用户</div><div class="value">{{ summary.profiles }}</div><div class="hint">由浏览行为实时形成</div></div>
+  <div class="card stat"><div class="label">媒体结算</div><div class="value">{{ summary.spend|money }}</div><div class="hint">曝光 {{ summary.impressions }} · 点击 {{ summary.clicks }}</div></div>
+</div>
+<div class="grid grid-2" style="margin-top:20px">
+  <section class="card">
+    <h2>生态链路</h2>
+    <div class="grid grid-3">
+      <div><span class="pill info">1 · 行为</span><h3>电商上报浏览</h3><p class="muted small">shop.sunhp.cn 通过 API Key 实时写入行为事件，不共享数据库。</p></div>
+      <div><span class="pill info">2 · 画像</span><h3>平台更新兴趣</h3><p class="muted small">标签分数按 7 天半衰期衰减，管理员可人工校正。</p></div>
+      <div><span class="pill info">3 · 匹配</span><h3>媒体请求广告</h3><p class="muted small">新闻、图文流和视频站按用户标识请求相关广告。</p></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>最近审计</h2>
+    {% if audits %}<table>{% for audit in audits %}<tr><td><strong>{{ audit.action }}</strong><div class="muted small">{{ audit.detail }}</div></td><td class="muted small" style="text-align:right">{{ audit.created_at|dt }}</td></tr>{% endfor %}</table>{% else %}<div class="empty">暂无审计记录</div>{% endif %}
+  </section>
+</div>
+{% endblock %}

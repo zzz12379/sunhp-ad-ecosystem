@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ '编辑商品' if product else '新增商品' }} · SunHP 优选{% endblock %}
+{% block content %}
+<div class="wrap" style="padding-top:30px;max-width:860px">
+<div class="section-head"><div><h1 style="margin:0">{{ '编辑商品' if product else '新增商品' }}</h1><p class="muted" style="margin:4px 0 0">分类和兴趣标签会随浏览行为一起进入广告平台画像。</p></div><div class="inline">{% if product %}<a class="btn" href="{{ product_ad_url(product) }}" target="_blank">为该商品创建广告</a>{% endif %}<a class="btn soft" href="{{ url_for('merchant_dashboard') }}">返回</a></div></div>
+<form class="panel stack" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>商品名称<input name="name" value="{{ product.name if product else '' }}" required></label>
+<div class="form-grid"><label>分类<input name="category" value="{{ product.category if product else '' }}" placeholder="数码" required></label><label>价格（元）<input name="price" type="number" min="0" step="0.01" value="{{ product.price if product else 0 }}" required></label></div>
+<label>兴趣标签（逗号分隔）<input name="tags" value="{{ product.tags_json|tag_list|join(', ') if product else '' }}" placeholder="数码, 耳机, 降噪, 蓝牙"></label>
+<label>商品描述<textarea name="description" placeholder="描述卖点">{{ product.description if product else '' }}</textarea></label>
+<div class="form-grid"><label>库存<input name="stock" type="number" min="0" value="{{ product.stock if product else 0 }}"></label><label>素材主题<select name="image_theme">{% for value,label in [('teal','青绿'),('orange','暖橙'),('violet','紫罗兰'),('blue','科技蓝'),('rose','玫红')] %}<option value="{{ value }}" {{ 'selected' if product and product.image_theme == value else '' }}>{{ label }}</option>{% endfor %}</select></label></div>
+<button class="btn dark" type="submit">保存商品</button></form>
+</div>
+{% endblock %}
