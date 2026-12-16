@@ -628,3 +628,6 @@ def creative_image(creative_id: int):
 
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5102, debug=True)
+
+from adplatform.log_center import log_bp
+app.register_blueprint(log_bp)
